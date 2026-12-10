@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Get a Quote | West Coast Powder Coating</title>
+  <meta name="description" content="Send photos of what you want powder coated and get a quote from West Coast Powder Coating in South San Francisco.">
+  <meta name="theme-color" content="#070807">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;600&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header scrolled">
+  <div class="wrap nav">
+    <a href="index.html" class="logo" aria-label="West Coast Powder Coating home">
+      <span class="logo-mark">WC</span>
+      <span>West Coast<small>Powder Coating</small></span>
+    </a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="nav-links">MENU</button>
+    <nav class="nav-links" id="nav-links">
+      <a href="index.html#work">Work</a>
+      <a href="index.html#services">Services</a>
+      <a href="#contact">Contact</a>
+      <a href="quote.html" class="btn btn-sm">Get a Quote</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="page-hero">
+    <div class="wrap">
+      <div class="eyebrow">Project Inquiry</div>
+      <h1>Show us<br><span>what you've got.</span></h1>
+      <p>Snap a few photos, tell us the color and finish you're after, and we'll get back to you with a quote.</p>
+    </div>
+  </section>
+
+  <div class="wrap quote-layout">
+    <!-- Form submissions (with photo attachments) are emailed via FormSubmit.co -->
+    <form id="quote-form" class="form" action="https://formsubmit.co/costaaj88@gmail.com" method="POST" enctype="multipart/form-data">
+      <input type="hidden" name="_subject" value="New powder coating inquiry — website">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_captcha" value="true">
+      <input type="hidden" name="_next" id="next-url" value="">
+      <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+
+      <div class="field">
+        <label for="name">Name <em>*</em></label>
+        <input id="name" name="Name" type="text" required autocomplete="name">
+      </div>
+      <div class="field">
+        <label for="phone">Phone</label>
+        <input id="phone" name="Phone" type="tel" autocomplete="tel">
+      </div>
+      <div class="field full">
+        <label for="email">Email <em>*</em></label>
+        <input id="email" name="email" type="email" required autocomplete="email">
+      </div>
+
+      <div class="field full">
+        <label>What needs coating?</label>
+        <div class="chips">
+          <label class="chip"><input type="checkbox" name="Item type" value="Wheels / Rims"><span>Wheels</span></label>
+          <label class="chip"><input type="checkbox" name="Item type" value="Automotive parts"><span>Auto Parts</span></label>
+          <label class="chip"><input type="checkbox" name="Item type" value="Motorcycle"><span>Motorcycle</span></label>
+          <label class="chip"><input type="checkbox" name="Item type" value="Patio furniture"><span>Patio Furniture</span></label>
+          <label class="chip"><input type="checkbox" name="Item type" value="Gates / Railings"><span>Gates &amp; Railings</span></label>
+          <label class="chip"><input type="checkbox" name="Item type" value="Commercial / Industrial"><span>Commercial</span></label>
+          <label class="chip"><input type="checkbox" name="Item type" value="Other"><span>Other</span></label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="color">Color / finish</label>
+        <input id="color" name="Color and finish" type="text" placeholder="e.g. Gloss black, candy red, matte bronze">
+      </div>
+      <div class="field">
+        <label for="qty">Quantity</label>
+        <input id="qty" name="Quantity" type="text" placeholder="e.g. 4 wheels">
+      </div>
+      <div class="field">
+        <label for="blast">Needs sandblasting?</label>
+        <select id="blast" name="Sandblasting">
+          <option>Not sure</option>
+          <option>Yes — old paint / rust to remove</option>
+          <option>No — bare clean metal</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="when">When do you need it?</label>
+        <select id="when" name="Timeline">
+          <option>Flexible</option>
+          <option>Within 1 week</option>
+          <option>Within 2–3 weeks</option>
+          <option>Within a month</option>
+        </select>
+      </div>
+
+      <div class="field full">
+        <label for="details">Project details <em>*</em></label>
+        <textarea id="details" name="Details" required placeholder="What is it, roughly how big, current condition, anything we should know…"></textarea>
+      </div>
+
+      <div class="field full">
+        <label for="photos">Photos</label>
+        <div class="dropzone">
+          <input id="photos" name="attachment" type="file" accept="image/*,.heic,.heif,.pdf" multiple>
+          <strong>Drop photos here or <span>browse</span></strong>
+          <small>Show the whole piece plus any damage or rust up close</small>
+        </div>
+        <div class="previews" id="previews"></div>
+        <p class="file-note" id="file-note">JPG, PNG or HEIC · up to 10 MB total</p>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn-solid">Send Inquiry →</button>
+        <p>We usually reply within one business day.</p>
+      </div>
+    </form>
+
+    <aside>
+      <div class="aside-card">
+        <h3>How it works</h3>
+        <ol class="steps">
+          <li>Send photos and a few details about your parts.</li>
+          <li>We review and reply with a quote and turnaround time.</li>
+          <li>Drop off at the shop — we blast, coat and cure.</li>
+          <li>Pick up a finish that'll outlast paint.</li>
+        </ol>
+        <div class="contact-line">
+          <span>Rather talk it through?</span>
+          <a href="tel:+16508710400">(650) 871-0400</a>
+          <span style="color:var(--muted)">165 Mitchell Ave, South San Francisco</span>
+        </div>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-footer" id="contact">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a href="index.html" class="logo" style="margin-bottom:16px"><span class="logo-mark">WC</span><span>West Coast<small>Powder Coating</small></span></a>
+        <p style="max-width:340px">Serving San Francisco, the Peninsula and San Mateo County since 2000.</p>
+      </div>
+      <div>
+        <h4>Visit</h4>
+        <p><a href="https://maps.google.com/?q=165+Mitchell+Ave,+South+San+Francisco,+CA" target="_blank" rel="noopener">165 Mitchell Ave<br>South San Francisco, CA</a></p>
+      </div>
+      <div>
+        <h4>Call</h4>
+        <p><a href="tel:+16508710400">(650) 871-0400</a></p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="yr">2026</span> West Coast Powder Coating</span>
+      <span>South San Francisco, CA</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // send people to our own thank-you page after submitting
+  document.getElementById('next-url').value = new URL('thanks.html', location.href).href;
+</script>
+<script src="js/main.js"></script>
+</body>
+</html>
