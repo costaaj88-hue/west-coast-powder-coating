@@ -38,51 +38,47 @@
   </section>
 
   <div class="wrap quote-layout">
-    <!-- Form submissions (with photo attachments) are emailed via FormSubmit.co -->
-    <form id="quote-form" class="form" action="https://formsubmit.co/costaaj88@gmail.com" method="POST" enctype="multipart/form-data">
-      <input type="hidden" name="_subject" value="New powder coating inquiry — website">
-      <input type="hidden" name="_template" value="table">
-      <input type="hidden" name="_captcha" value="true">
-      <input type="hidden" name="_next" id="next-url" value="">
-      <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+    <!-- Submissions (with photos) go to Forminit: form ID dpeof4603vz -->
+    <form id="quote-form" class="form" novalidate>
+      <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
 
       <div class="field">
         <label for="name">Name <em>*</em></label>
-        <input id="name" name="Name" type="text" required autocomplete="name">
+        <input id="name" name="fi-sender-fullName" type="text" required autocomplete="name">
       </div>
       <div class="field">
         <label for="phone">Phone</label>
-        <input id="phone" name="Phone" type="tel" autocomplete="tel">
+        <input id="phone" name="fi-text-phone" type="tel" autocomplete="tel">
       </div>
       <div class="field full">
         <label for="email">Email <em>*</em></label>
-        <input id="email" name="email" type="email" required autocomplete="email">
+        <input id="email" name="fi-sender-email" type="email" required autocomplete="email">
       </div>
 
       <div class="field full">
         <label>What needs coating?</label>
         <div class="chips">
-          <label class="chip"><input type="checkbox" name="Item type" value="Wheels / Rims"><span>Wheels</span></label>
-          <label class="chip"><input type="checkbox" name="Item type" value="Automotive parts"><span>Auto Parts</span></label>
-          <label class="chip"><input type="checkbox" name="Item type" value="Motorcycle"><span>Motorcycle</span></label>
-          <label class="chip"><input type="checkbox" name="Item type" value="Patio furniture"><span>Patio Furniture</span></label>
-          <label class="chip"><input type="checkbox" name="Item type" value="Gates / Railings"><span>Gates &amp; Railings</span></label>
-          <label class="chip"><input type="checkbox" name="Item type" value="Commercial / Industrial"><span>Commercial</span></label>
-          <label class="chip"><input type="checkbox" name="Item type" value="Other"><span>Other</span></label>
+          <label class="chip"><input type="checkbox" name="fi-checkbox-items[]" value="Wheels / Rims"><span>Wheels</span></label>
+          <label class="chip"><input type="checkbox" name="fi-checkbox-items[]" value="Automotive parts"><span>Auto Parts</span></label>
+          <label class="chip"><input type="checkbox" name="fi-checkbox-items[]" value="Motorcycle"><span>Motorcycle</span></label>
+          <label class="chip"><input type="checkbox" name="fi-checkbox-items[]" value="Patio furniture"><span>Patio Furniture</span></label>
+          <label class="chip"><input type="checkbox" name="fi-checkbox-items[]" value="Gates / Railings"><span>Gates &amp; Railings</span></label>
+          <label class="chip"><input type="checkbox" name="fi-checkbox-items[]" value="Commercial / Industrial"><span>Commercial</span></label>
+          <label class="chip"><input type="checkbox" name="fi-checkbox-items[]" value="Other"><span>Other</span></label>
         </div>
       </div>
 
       <div class="field">
         <label for="color">Color / finish</label>
-        <input id="color" name="Color and finish" type="text" placeholder="e.g. Gloss black, candy red, matte bronze">
+        <input id="color" name="fi-text-color" type="text" placeholder="e.g. Gloss black, candy red, matte bronze">
       </div>
       <div class="field">
         <label for="qty">Quantity</label>
-        <input id="qty" name="Quantity" type="text" placeholder="e.g. 4 wheels">
+        <input id="qty" name="fi-text-quantity" type="text" placeholder="e.g. 4 wheels">
       </div>
       <div class="field">
         <label for="blast">Needs sandblasting?</label>
-        <select id="blast" name="Sandblasting">
+        <select id="blast" name="fi-select-sandblasting">
           <option>Not sure</option>
           <option>Yes — old paint / rust to remove</option>
           <option>No — bare clean metal</option>
@@ -90,7 +86,7 @@
       </div>
       <div class="field">
         <label for="when">When do you need it?</label>
-        <select id="when" name="Timeline">
+        <select id="when" name="fi-select-timeline">
           <option>Flexible</option>
           <option>Within 1 week</option>
           <option>Within 2–3 weeks</option>
@@ -100,23 +96,23 @@
 
       <div class="field full">
         <label for="details">Project details <em>*</em></label>
-        <textarea id="details" name="Details" required placeholder="What is it, roughly how big, current condition, anything we should know…"></textarea>
+        <textarea id="details" name="fi-text-details" required placeholder="What is it, roughly how big, current condition, anything we should know…"></textarea>
       </div>
 
       <div class="field full">
         <label for="photos">Photos</label>
         <div class="dropzone">
-          <input id="photos" name="attachment" type="file" accept="image/*,.heic,.heif,.pdf" multiple>
+          <input id="photos" name="fi-file-photos[]" type="file" accept="image/*,.heic,.heif,.pdf" multiple>
           <strong>Drop photos here or <span>browse</span></strong>
           <small>Show the whole piece plus any damage or rust up close</small>
         </div>
         <div class="previews" id="previews"></div>
-        <p class="file-note" id="file-note">JPG, PNG or HEIC · up to 10 MB total</p>
+        <p class="file-note" id="file-note">JPG, PNG or HEIC · up to 20 MB total</p>
       </div>
 
       <div class="form-actions">
         <button type="submit" class="btn btn-solid">Send Inquiry →</button>
-        <p>We usually reply within one business day.</p>
+        <p id="form-status" role="status">We usually reply within one business day.</p>
       </div>
     </form>
 
@@ -163,10 +159,7 @@
   </div>
 </footer>
 
-<script>
-  // send people to our own thank-you page after submitting
-  document.getElementById('next-url').value = new URL('thanks.html', location.href).href;
-</script>
+<script src="https://forminit.com/sdk/v1/forminit.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>

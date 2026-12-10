@@ -13,11 +13,8 @@ Static site (HTML/CSS/JS, no build step) for West Coast Powder Coating, 165 Mitc
 3. The site goes live at `https://<username>.github.io/<repo-name>/` within a minute or two.
 
 ## Inquiry form
-The form sends submissions (with attached photos) by email through [FormSubmit](https://formsubmit.co) to **costaaj88@gmail.com**.
-
-- **First submission only:** FormSubmit emails a one-time confirmation link to that address. Click it, or no inquiries will be delivered.
-- After confirming, FormSubmit gives you a random alias string. You can swap it into the form's `action` in `quote.html` (`https://formsubmit.co/<alias>`) so the email address isn't visible in the page source.
-- Photos are limited to about 10 MB total per inquiry.
+The quote form sends submissions (with photos, up to ~20 MB per inquiry) to [Forminit](https://forminit.com), form ID `dpeof4603vz`.
+New inquiries show up in the Forminit dashboard under the **Inquire** form. Turn on email notifications there to get each one in your inbox.
 
 ## Swapping in real photos
 Replace the files in `images/` and keep the same names:
