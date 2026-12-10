@@ -42,7 +42,7 @@
     const zone = input.closest('.dropzone');
     const previews = document.getElementById('previews');
     const note = document.getElementById('file-note');
-    const MAX_TOTAL = 10 * 1024 * 1024; // keep attachments email-friendly
+    const MAX_TOTAL = 20 * 1024 * 1024; // Forminit allows 25 MB per submission
     ['dragenter', 'dragover'].forEach(ev => zone.addEventListener(ev, () => zone.classList.add('drag')));
     ['dragleave', 'drop'].forEach(ev => zone.addEventListener(ev, () => zone.classList.remove('drag')));
     input.addEventListener('change', () => {
@@ -61,18 +61,36 @@
       });
       const mb = (total / 1048576).toFixed(1);
       if (total > MAX_TOTAL) {
-        note.textContent = `${input.files.length} file(s), ${mb} MB — that's over the 10 MB limit. Try fewer or smaller photos, or text them to us.`;
+        note.textContent = `${input.files.length} file(s), ${mb} MB — that's over the 20 MB limit. Try fewer or smaller photos, or text them to us.`;
         note.classList.add('warn');
       } else {
-        note.textContent = input.files.length ? `${input.files.length} file(s) attached · ${mb} MB` : 'JPG, PNG or HEIC · up to 10 MB total';
+        note.textContent = input.files.length ? `${input.files.length} file(s) attached · ${mb} MB` : 'JPG, PNG or HEIC · up to 20 MB total';
         note.classList.remove('warn');
       }
     });
-    document.getElementById('quote-form').addEventListener('submit', e => {
+    const form = document.getElementById('quote-form');
+    const status = document.getElementById('form-status');
+    const btn = form.querySelector('button[type=submit]');
+    let sending = false;
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      if (sending) return;
+      if (!form.reportValidity()) return;
       const total = [...input.files].reduce((s, f) => s + f.size, 0);
-      if (total > MAX_TOTAL) { e.preventDefault(); note.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
-      const btn = e.target.querySelector('button[type=submit]');
-      btn.textContent = 'SENDING…'; btn.disabled = true;
+      if (total > MAX_TOTAL) { note.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+      sending = true; btn.disabled = true; btn.textContent = 'SENDING…';
+      status.textContent = input.files.length ? 'Uploading your photos — this can take a moment…' : 'Sending…';
+      status.style.color = '';
+      try {
+        const { data, error } = await new window.Forminit().submit('dpeof4603vz', new FormData(form));
+        if (error || !data) throw error || new Error('No response');
+        window.location.href = 'thanks.html';
+      } catch (err) {
+        console.error(err);
+        status.textContent = 'Something went wrong sending your inquiry. Please try again, or call us at (650) 871-0400.';
+        status.style.color = '#ffb020';
+        btn.disabled = false; btn.textContent = 'SEND INQUIRY →';
+      } finally { sending = false; }
     });
   }
 
