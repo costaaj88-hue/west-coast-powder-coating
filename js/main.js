@@ -24,17 +24,25 @@
   }, { threshold: .12 }) : null;
   document.querySelectorAll('.reveal').forEach(el => io ? io.observe(el) : el.classList.add('in'));
 
-  // lightbox
+  // lightbox (homepage tiles + gallery page)
   const lb = document.querySelector('.lightbox');
   if (lb) {
     const lbImg = lb.querySelector('img');
-    document.querySelectorAll('.tile').forEach(t => t.addEventListener('click', () => {
+    document.querySelectorAll('.tile, .g-item').forEach(t => t.addEventListener('click', () => {
       const img = t.querySelector('img');
       lbImg.src = img.src; lbImg.alt = img.alt; lb.classList.add('open');
     }));
     lb.addEventListener('click', () => lb.classList.remove('open'));
     document.addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('open'); });
   }
+
+  // gallery filters
+  const chips = document.querySelectorAll('.chip-btn');
+  chips.forEach(c => c.addEventListener('click', () => {
+    chips.forEach(x => x.classList.toggle('active', x === c));
+    const f = c.dataset.filter;
+    document.querySelectorAll('.g-item').forEach(g => g.classList.toggle('hide', f !== 'all' && g.dataset.cat !== f));
+  }));
 
   // photo upload previews + size check
   const input = document.getElementById('photos');
