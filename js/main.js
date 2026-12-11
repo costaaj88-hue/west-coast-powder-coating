@@ -97,7 +97,7 @@
         console.error(err);
         status.textContent = 'Something went wrong sending your inquiry. Please try again, or call us at (650) 871-0400.';
         status.style.color = '#ffb020';
-        btn.disabled = false; btn.textContent = 'SEND INQUIRY →';
+        btn.disabled = false; btn.textContent = 'REQUEST FREE ESTIMATE →';
       } finally { sending = false; }
     });
   }
