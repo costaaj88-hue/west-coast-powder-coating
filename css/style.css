@@ -279,3 +279,4 @@ section.block { padding: 120px 0; }
 .hours li:nth-child(n+2) b { color: var(--muted); }
 .hours-note { color: var(--muted); font-size: 14px; margin-top: 14px; }
 @media (max-width: 900px) { .visit-inner { grid-template-columns: 1fr; gap: 36px; } .visit { padding: 70px 0; } }
+@media (max-width: 560px) { .eb-loc { display: none; } }
