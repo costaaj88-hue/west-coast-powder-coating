@@ -1,6 +1,6 @@
 # West Coast Powder Coating — website
 
-Static site (HTML/CSS/JS, no build step) for West Coast Powder Coating, 165 Mitchell Ave, South San Francisco.
+Static site (HTML/CSS/JS, no build step) for West Coast Powder Coating, 165 Mitchell Avenue, South San Francisco, California. Open Mon–Fri 7:30 AM–5:00 PM, closed weekends.
 
 ## Pages
 - `index.html` — homepage: hero, stats, photo gallery, services, call-to-action
